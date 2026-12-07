@@ -21,6 +21,7 @@ defineProps({
       <p>{{ habit.description }}</p>
       <p>Ziel: {{ habit.targetPerWeek }}x pro Woche</p>
       <p>Status: {{ habit.active ? 'Aktiv' : 'Inaktiv' }}</p>
+      <slot name="actions" :habit="habit" />
     </div>
   </section>
 </template>
