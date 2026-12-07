@@ -10,10 +10,13 @@ const loading = ref(true)
 const error = ref('')
 const name = ref('')
 const description = ref('')
-const targetPerWeek = ref(3)
+const targetPerWeek = ref('')
 const saving = ref(false)
 const saveError = ref('')
 const saveStatus = ref('')
+const deletingId = ref(null)
+const deleteError = ref('')
+const deleteStatus = ref('')
 
 onMounted(async () => {
   try {
@@ -53,12 +56,31 @@ async function createHabit() {
     habits.value.push(await response.json())
     name.value = ''
     description.value = ''
-    targetPerWeek.value = 3
+    targetPerWeek.value = ''
     saveStatus.value = 'Gewohnheit gespeichert.'
   } catch {
     saveError.value = 'Die Gewohnheit konnte nicht gespeichert werden.'
   } finally {
     saving.value = false
+  }
+}
+
+async function deleteHabit(habit) {
+  if (deletingId.value !== null || !window.confirm(`„${habit.name}“ löschen?`)) return
+
+  deletingId.value = habit.id
+  deleteError.value = ''
+  deleteStatus.value = ''
+  try {
+    const response = await fetch(`${habitsUrl}/${habit.id}`, { method: 'DELETE' })
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+
+    habits.value = habits.value.filter(({ id }) => id !== habit.id)
+    deleteStatus.value = 'Gewohnheit gelöscht.'
+  } catch {
+    deleteError.value = 'Die Gewohnheit konnte nicht gelöscht werden.'
+  } finally {
+    deletingId.value = null
   }
 }
 </script>
@@ -83,15 +105,23 @@ async function createHabit() {
         <label for="habit-target">Wie oft pro Woche?</label>
         <input id="habit-target" v-model.number="targetPerWeek" type="number" min="1" max="7" required />
 
-        <button type="submit" :disabled="saving || !name">
+        <button type="submit" :disabled="saving || !name || targetPerWeek === ''">
           {{ saving ? 'Wird gespeichert …' : 'Speichern' }}
         </button>
         <p v-if="saveError" role="alert">{{ saveError }}</p>
         <p v-if="saveStatus" role="status">{{ saveStatus }}</p>
       </form>
 
-      <HabitList v-if="habits.length" :habits="habits" />
+      <HabitList v-if="habits.length" :habits="habits">
+        <template #actions="{ habit }">
+          <button type="button" :disabled="deletingId !== null" @click="deleteHabit(habit)">
+            {{ deletingId === habit.id ? 'Wird gelöscht …' : 'Löschen' }}
+          </button>
+        </template>
+      </HabitList>
       <p v-else>Du hast noch keine Gewohnheiten angelegt.</p>
+      <p v-if="deleteError" role="alert">{{ deleteError }}</p>
+      <p v-if="deleteStatus" role="status">{{ deleteStatus }}</p>
     </template>
   </main>
 </template>
