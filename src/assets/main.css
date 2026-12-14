@@ -784,10 +784,37 @@ textarea {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0 1.5rem;
-  margin-top: 6px;
+  gap: 8px;
+  margin-top: 12px;
 }
-.legal-links a,
+.legal-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 5px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.legal-links a:hover,
+.legal-links a:focus-visible {
+  background: var(--active);
+  border-color: var(--green);
+}
+.legal-links a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+@media (pointer: coarse) {
+  .legal-links a {
+    min-height: 44px;
+  }
+}
 .privacy-link {
   color: var(--green);
   text-underline-offset: 3px;
