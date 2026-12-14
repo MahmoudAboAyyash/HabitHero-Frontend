@@ -9,9 +9,11 @@ export default defineConfig({
     baseURL,
     launchOptions: { executablePath: process.env.CHROMIUM_PATH },
   },
+  // Playwright startet beide Dienste und wartet, bis sie über die angegebenen URLs erreichbar sind.
   webServer: [
     {
       cwd: process.env.HABIT_BACKEND || '../HabitHero-Backend',
+      // Der Testklassenpfad stellt den H2-Treiber bereit. Die Daten bleiben im Arbeitsspeicher.
       command: 'sh mvnw -B -ntp spring-boot:run -Dspring-boot.run.useTestClasspath=true',
       env: {
         SERVER_ADDRESS: '127.0.0.1',
@@ -27,6 +29,7 @@ export default defineConfig({
     },
     {
       command: 'npm run dev -- --host 127.0.0.1 --port 4173 --strictPort',
+      // Das Frontend verwendet während des Testlaufs die lokale API statt der öffentlichen Demo.
       env: { VITE_API_BASE_URL: api },
       url: baseURL,
     },

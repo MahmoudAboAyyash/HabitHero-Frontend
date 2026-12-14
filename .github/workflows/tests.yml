@@ -16,9 +16,11 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      # Die Lockdatei legt die Versionen für Tests und Produktionsbuild fest.
       - run: npm ci
       - run: npm run coverage
       - run: npm run build
+      # Den Bericht zur Testabdeckung als Download bereitstellen.
       - uses: actions/upload-artifact@v4
         with:
           name: frontend-coverage
@@ -26,6 +28,7 @@ jobs:
           if-no-files-found: error
       - uses: actions/checkout@v6
         with:
+          # Die feste Backend-Version macht die Browserprüfung unabhängig von späteren Änderungen an main.
           repository: MahmoudAboAyyash/HabitHero-Backend
           ref: f8d0d4af31614d670a6c320ce0ca46ab3f27d09a
           path: backend
@@ -36,6 +39,7 @@ jobs:
           java-version: '17'
           cache: maven
           cache-dependency-path: backend/pom.xml
+      # Chromium installieren und die Benutzerabläufe mit dem lokalen Backend prüfen.
       - run: npx playwright install --with-deps chromium --only-shell
       - run: npm run e2e
         env:
