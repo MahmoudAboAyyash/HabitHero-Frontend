@@ -779,3 +779,17 @@ textarea {
     background: linear-gradient(#1e383d 40%, transparent 75%);
   }
 }
+
+.legal-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 6px;
+}
+.legal-links a,
+.privacy-link {
+  color: var(--green);
+  text-underline-offset: 3px;
+  padding-block: 8px;
+}

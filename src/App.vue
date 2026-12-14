@@ -542,11 +542,17 @@ function completeHabit(habit, completed) {
         @expand="view = 'stats'"
       />
     </div>
-    <footer v-if="!session">
-      Öffentliche Demo · Änderungen sind für alle sichtbar.
-      <button @click="open('account')" :disabled="busy || authBusy">
-        Privates Konto nutzen
-      </button>
+    <footer>
+      <div v-if="!session">
+        Öffentliche Demo · Änderungen sind für alle sichtbar.
+        <button @click="open('account')" :disabled="busy || authBusy">
+          Privates Konto nutzen
+        </button>
+      </div>
+      <div class="legal-links">
+        <a href="/impressum.html">Impressum</a>
+        <a href="/datenschutz.html">Datenschutz</a>
+      </div>
     </footer>
   </main>
   <p
@@ -585,7 +591,7 @@ function completeHabit(habit, completed) {
         </button>
       </div>
       <p v-if="!session" class="muted">
-        Öffentliche Demo · Alle können diesen Eintrag sehen und ändern.
+        Öffentliche Demo · Alle können diesen Eintrag sehen und ändern. Bitte gib keine persönlichen Daten ein.
       </p>
       <label
         >Name<input

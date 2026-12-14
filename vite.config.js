@@ -1,5 +1,8 @@
 import { fileURLToPath, URL } from 'node:url'
 
+import { readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { renderContact } from './legal-contact.js'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
@@ -13,6 +16,16 @@ export default defineConfig({
   },
   plugins: [
     vue(),
+    {
+      name: 'legal-contact',
+      apply: 'build',
+      writeBundle({ dir }) {
+        for (const page of ['impressum.html', 'datenschutz.html']) {
+          const file = join(dir, page)
+          writeFileSync(file, renderContact(readFileSync(file, 'utf8'), process.env))
+        }
+      },
+    },
   ],
   resolve: {
     alias: {
