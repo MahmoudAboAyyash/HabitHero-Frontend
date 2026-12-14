@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datenschutz · HabitHero</title>
+  <link rel="icon" href="/hero.svg">
+  <link rel="stylesheet" href="/legal.css">
+  <script>
+    let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    try { theme = localStorage.getItem('theme') || theme } catch {}
+    document.documentElement.dataset.theme = theme
+  </script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img src="/hero.svg" width="36" height="36" alt="">HabitHero</a>
+    <a href="/">Zurück zur App</a>
+  </header>
+  <main>
+    <h1>Datenschutz</h1>
+    <aside><strong>Entwurf</strong> · Angaben in eckigen Klammern sind noch offen.</aside>
+    <h2>Wer ist verantwortlich?</h2>
+    <p data-contact="Datenschutzanfrage">Entwurf · Kontaktdaten noch nicht eingerichtet.</p>
+    <h2>Öffentliche Demo</h2>
+    <p>Ohne Anmeldung nutzt du eine gemeinsame Liste. Alle können die Einträge und abgehakten Tage abrufen, ändern oder löschen, auch über die öffentliche API. <strong>Verwende nur erfundene Beispiele.</strong> Lege keine persönlichen Angaben oder Gesundheitsdaten ab. Eine spätere Anmeldung macht frühere Demo-Einträge nicht privat.</p>
+    <h2>Dein Konto und deine Gewohnheiten</h2>
+    <p>Ein Konto ist freiwillig. Für eine eigene Liste brauchst du einen Benutzernamen und ein Passwort. Der Server speichert einen Prüfwert des Passworts (Hash). Wähle möglichst ein Pseudonym.</p>
+    <p>Für deine Wochenziele und Statistiken speichern wir den Namen der Gewohnheit, die optionale Beschreibung, das Wochenziel und die abgehakten Tage in einer PostgreSQL-Datenbank. Über das Menü am Eintrag kannst du die Gewohnheit löschen.</p>
+    <h2>Was bleibt im Browser?</h2>
+    <p>Der Sitzungsspeicher (sessionStorage) enthält bei Anmeldung deinen Benutzernamen und einen Sitzungsschlüssel. Beim Abmelden wird dieser Eintrag entfernt. Der Server speichert einen Prüfwert des Schlüssels und akzeptiert die Sitzung maximal 24 Stunden.</p>
+    <p>Die gewählte Darstellung und die Zuordnung der Symbole zu Gewohnheiten bleiben im lokalen Speicher (localStorage) auch nach der Abmeldung erhalten. Du kannst sie über die Websitedaten im Browser entfernen. Das löscht keine Einträge auf dem Server.</p>
+    <h2>Hosting und Verbindungsdaten</h2>
+    <p>Render stellt die Website und die API bereit. Beim Aufruf erhält der Dienst technisch bedingt deine IP-Adresse und Informationen zur Anfrage, etwa die aufgerufene Adresse und Browserangaben.</p>
+    <p>[Datenbankanbieter, Protokollierung, Empfänger und mögliche Übermittlungen außerhalb des EWR samt Garantien prüfen und ergänzen.]</p>
+    <h2>Rechtsgrundlagen und Speicherdauer</h2>
+    <p>[Rechtsgrundlage je Zweck und gegebenenfalls berechtigte Interessen ergänzen. Browserzugriffe gesondert prüfen.]</p>
+    <p>[Löschfristen oder Kriterien für Konten, Demo- und Kontoeinträge, Sitzungsdaten, Protokolle und Sicherungen ergänzen.]</p>
+    <h2>Deine Rechte</h2>
+    <p>Du kannst über den <a href="/impressum.html">Kontakt im Impressum</a> Auskunft, Berichtigung und Löschung verlangen. Je nach Voraussetzung kannst du die Verarbeitung einschränken lassen, ihr widersprechen oder deine Daten übertragen lassen. Eine erteilte Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen.</p>
+    <p>Du kannst dich bei einer Datenschutzaufsichtsbehörde beschweren, etwa an deinem Wohnort.</p>
+  </main>
+  <footer>
+    <a href="/impressum.html">Impressum</a>
+    <a href="/">Zurück zur App</a>
+  </footer>
+</body>
+</html>

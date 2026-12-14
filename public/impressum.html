@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impressum · HabitHero</title>
+  <link rel="icon" href="/hero.svg">
+  <link rel="stylesheet" href="/legal.css">
+  <script>
+    let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    try { theme = localStorage.getItem('theme') || theme } catch {}
+    document.documentElement.dataset.theme = theme
+  </script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img src="/hero.svg" width="36" height="36" alt="">HabitHero</a>
+    <a href="/">Zurück zur App</a>
+  </header>
+  <main>
+    <h1>Impressum</h1>
+    <h2>Wer betreibt HabitHero?</h2>
+    <p>HabitHero ist ein studentisches Webprojekt zum Planen und Nachverfolgen von Gewohnheiten.</p>
+    <p data-contact="Kontaktanfrage">Entwurf · Kontaktdaten noch nicht eingerichtet.</p>
+  </main>
+  <footer>
+    <a href="/datenschutz.html">Datenschutz</a>
+    <a href="/">Zurück zur App</a>
+  </footer>
+</body>
+</html>

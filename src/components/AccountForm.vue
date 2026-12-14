@@ -31,6 +31,11 @@ function submit() {
       </label>
     </div>
     <p v-if="registering" class="muted">Wähle mindestens 12 Zeichen für dein Passwort.</p>
+    <p class="muted">
+      <a class="privacy-link" href="/datenschutz.html" target="_blank" rel="noopener">
+        Datenschutz (neuer Tab)
+      </a>
+    </p>
     <div class="form-actions">
       <button class="primary" type="submit" :disabled="busy">
         {{ busy ? 'Bitte warten …' : registering ? 'Konto erstellen' : 'Anmelden' }}
