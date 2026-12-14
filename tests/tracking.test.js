@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import test from 'node:test'
+import { test } from 'vitest'
 import { completedInWeek, shiftDate, streakFor, weekStart } from '../src/tracking.js'
 
 test('Monday starts a week even when the week spans two years', () => {

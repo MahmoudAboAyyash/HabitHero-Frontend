@@ -17,5 +17,26 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npm test
+      - run: npm run coverage
       - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontend-coverage
+          path: coverage/
+          if-no-files-found: error
+      - uses: actions/checkout@v6
+        with:
+          repository: MahmoudAboAyyash/HabitHero-Backend
+          ref: f8d0d4af31614d670a6c320ce0ca46ab3f27d09a
+          path: backend
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - run: npx playwright install --with-deps chromium --only-shell
+      - run: npm run e2e
+        env:
+          HABIT_BACKEND: ./backend

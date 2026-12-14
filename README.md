@@ -94,3 +94,16 @@ npm run build
 ---
 
 Built by [Mahmoud Abo Ayyash](https://github.com/MahmoudAboAyyash) for the Webtech course at HTW Berlin.
+
+## Test guide
+
+Run `npm ci` with Node 24. Use `npm test` for six calendar tests and fourteen Vue tests. The Vue suite simulates HTTP responses to exercise errors, retry, editing, check-ins, deletion, filters and account forms without a live service. Run `npm run coverage` to open the report at `coverage/index.html` after the run. GitHub Actions also publishes **frontend-coverage**.
+
+For the five browser tests, install JDK 17 and clone the backend next to this repository as `../HabitHero-Backend` (or set `HABIT_BACKEND` to its path). On Linux or macOS run:
+
+```sh
+npx playwright install chromium --only-shell
+npm run e2e
+```
+
+Playwright starts Vue on port 4173 and Spring Boot on port 18080 with a temporary H2 database. Leave both ports free. Each test registers a separate local account. Browser checks cover weekly goal changes, check-in and undo, deletion, logout and login, and filters. The workflow pins the backend to the submitted revision for reproducibility. Update its checkout ref when the API changes.

@@ -5,6 +5,10 @@ import vue from '@vitejs/plugin-vue'
 
 // https://vite.dev/config/
 export default defineConfig({
+  test: {
+    include: ['tests/**/*.test.js'],
+    coverage: { include: ['src/**/*.vue', 'src/**/*.js'], reporter: ['text', 'html', 'json-summary'] },
+  },
   plugins: [
     vue(),
   ],
