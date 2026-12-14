@@ -390,6 +390,9 @@ footer,
   height: 24px;
 }
 .menu {
+  width: max-content;
+  min-width: 9rem;
+  white-space: nowrap;
   position: absolute;
   right: 0;
   top: 100%;
