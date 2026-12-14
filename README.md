@@ -1,38 +1,96 @@
-# habithero-frontend
+<div align="center">
 
-This template should help get you started developing with Vue 3 in Vite.
+# HabitHero
 
-## Recommended IDE Setup
+**Set a weekly goal, check in each day and see which habits stick.**
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+[**Open the live demo ↗**](https://habithero-frontend.onrender.com/) · [Screenshots](#screenshots) · [Backend & API](https://github.com/MahmoudAboAyyash/HabitHero-Backend) · [Run locally](#development)
 
-## Recommended Browser Setup
+[![Frontend tests and build](https://github.com/MahmoudAboAyyash/HabitHero-Frontend/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MahmoudAboAyyash/HabitHero-Frontend/actions/workflows/tests.yml)
+[![Backend tests](https://github.com/MahmoudAboAyyash/HabitHero-Backend/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/MahmoudAboAyyash/HabitHero-Backend/actions/workflows/tests.yml)
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+<a href="https://habithero-frontend.onrender.com/"><img src="docs/walkthrough.gif" width="840" alt="Creating a weekly walk, checking it off and reaching the weekly goal in HabitHero"></a>
 
-## Customize configuration
+*Interactive demo in German · No sign-up required · Preview uses sample data*
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+</div>
 
-## Project Setup
+## Try it in 30 seconds
 
-```sh
-npm install
+1. Choose **Neue Gewohnheit**, enter a name and select **1** for the weekly goal.
+2. Click **Speichern**, then the round checkmark next to your new habit. The card now shows **Ziel erreicht** (goal reached).
+3. Open **Statistik** and select today's square to see what you completed. Back in **Übersicht**, click the checkmark again to undo.
+
+The public list is shared. Use **Anmelden → Neues Konto** for a personal list. You can edit or remove your own demo entry through its **•••** menu.
+
+## Screenshots
+
+<table>
+<tr><th>Daily dashboard</th><th>Dark mode</th></tr>
+<tr>
+<td><a href="docs/dashboard.webp"><img src="docs/dashboard.webp" alt="Daily checklist with weekly progress and a bar chart"></a></td>
+<td><a href="docs/dark.webp"><img src="docs/dark.webp" alt="The same dashboard in dark mode"></a></td>
+</tr>
+<tr><th>Activity and streaks</th><th>Mobile layout</th></tr>
+<tr>
+<td align="center"><a href="docs/statistics.webp"><img src="docs/statistics.webp" alt="53-week activity calendar, weekly targets and streaks"></a></td>
+<td align="center"><a href="docs/mobile.webp"><img src="docs/mobile.webp" width="160" alt="Mobile view of the habit list and filters"></a></td>
+</tr>
+</table>
+
+## How progress works
+
+- **Today** — filter by all, open or completed habits. Each habit has one reversible check-in per day.
+- **This week** — a target of three means three different days between Monday and Sunday, using Berlin time.
+- **Streaks** — an unfinished current week preserves the previous streak. Meeting the target extends it. A missed full week breaks it.
+- **History** — explore 15 weeks on the dashboard or 53 in statistics. Past weeks are evaluated against current targets.
+
+## Architecture
+
+![Vue 3](https://img.shields.io/badge/Vue_3-35495E?logo=vuedotjs)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-397621?logo=springboot&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?logo=postgresql&logoColor=white)
+![Render](https://img.shields.io/badge/Render-162D28?logo=render&logoColor=white)
+
+```mermaid
+flowchart LR
+  A["Vue 3 dashboard"] <-->|JSON over HTTPS| B["Spring Boot API"]
+  B <-->|Spring Data JPA| C[("PostgreSQL")]
 ```
 
-### Compile and Hot-Reload for Development
+The [API](https://github.com/MahmoudAboAyyash/HabitHero-Backend#api-reference) stores accounts, habits and completion dates. The browser [calculates progress](src/tracking.js) from those dates and remembers the theme and habit icons on this device.
+
+## Development
+
+<details>
+<summary><strong>Run the frontend locally</strong> · Node.js 24 and npm</summary>
+
+Start the [local backend](https://github.com/MahmoudAboAyyash/HabitHero-Backend#development) first. Use the same frontend origin in both projects.
 
 ```sh
-npm run dev
+git clone https://github.com/MahmoudAboAyyash/HabitHero-Frontend.git
+cd HabitHero-Frontend
+npm ci
+VITE_API_BASE_URL=http://localhost:8080 npm run dev -- --port 5173 --strictPort
 ```
 
-### Compile and Minify for Production
+Open [localhost:5173](http://localhost:5173). For a persistent setting, put `VITE_API_BASE_URL=http://localhost:8080` in `.env.local`. Omit the trailing slash and `/api`. Without this variable the app calls the deployed API.
+
+</details>
+
+<details>
+<summary><strong>Run tests and build</strong></summary>
 
 ```sh
+npm test
 npm run build
 ```
+
+[GitHub Actions](.github/workflows/tests.yml) runs both commands on pushes and pull requests. The [tracking tests](tests/tracking.test.js) cover calendar boundaries, weekly totals and streaks.
+
+</details>
+
+---
+
+Built by [Mahmoud Abo Ayyash](https://github.com/MahmoudAboAyyash) for the Webtech course at HTW Berlin.
